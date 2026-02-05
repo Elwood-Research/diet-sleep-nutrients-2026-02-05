@@ -1,0 +1,31 @@
+Nutrient,Comparison,p_interaction
+Protein,Short vs Recommended,0.4980076605498124
+Protein,Long vs Recommended,0.8459175695886797
+Carbohydrates,Short vs Recommended,0.05635903576328864
+Carbohydrates,Long vs Recommended,0.8893969254387644
+Total Sugars,Short vs Recommended,0.6396689020291171
+Total Sugars,Long vs Recommended,0.1837028422242568
+Dietary Fiber,Short vs Recommended,0.5855771746075586
+Dietary Fiber,Long vs Recommended,0.5189054163201869
+Total Fat,Short vs Recommended,0.9412328589472939
+Total Fat,Long vs Recommended,0.5360306925416756
+Saturated Fat,Short vs Recommended,0.9323688964024295
+Saturated Fat,Long vs Recommended,0.04803362664512115
+Vitamin D,Short vs Recommended,0.7819297977402795
+Vitamin D,Long vs Recommended,0.0048511735724301635
+Magnesium,Short vs Recommended,0.5718949176492889
+Magnesium,Long vs Recommended,0.9837783035322489
+Vitamin B6,Short vs Recommended,0.6540567254856686
+Vitamin B6,Long vs Recommended,0.6416954257808791
+Vitamin B12,Short vs Recommended,0.3221592213290181
+Vitamin B12,Long vs Recommended,0.04183375632148785
+Iron,Short vs Recommended,0.6011778666101286
+Iron,Long vs Recommended,0.7709926015677171
+Calcium,Short vs Recommended,0.5904607830561022
+Calcium,Long vs Recommended,0.5426704092623147
+Zinc,Short vs Recommended,0.8298232043901458
+Zinc,Long vs Recommended,0.27534211196875413
+Caffeine,Short vs Recommended,0.7799498020483371
+Caffeine,Long vs Recommended,0.1576577315006853
+Total Energy,Short vs Recommended,0.8495070341303529
+Total Energy,Long vs Recommended,0.8562958474639311

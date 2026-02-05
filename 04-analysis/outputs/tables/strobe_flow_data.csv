@@ -1,0 +1,13 @@
+Step,N_Before,N_Excluded,N_After
+"Total NHANES participants (3 cycles, merged)",18157,0,18157
+Exclude: Age < 20 years,18157,1830,16327
+Exclude: Not MEC examined (RIDSTATR != 2),16327,0,16327
+Exclude: Unreliable dietary recall (DR1DRSTZ != 1),16327,1521,14806
+"Exclude: Invalid sleep duration (missing, 77, 99, or <2/>11h)",14806,9791,5015
+Exclude: Pregnant women (RIDEXPRG == 1),5015,62,4953
+Exclude: Implausible energy intake,4953,60,4893
+Exclude: Missing/zero MEC weight,4893,0,4893
+Exclude: Missing covariates (listwise deletion),4893,383,4510
+Exclude: Rare categorical levels (<5%),4510,135,4375
+"Exclude: Extreme outliers (|z| > 4, iterative)",4375,549,3826
+FINAL ANALYTIC SAMPLE,3826,0,3826

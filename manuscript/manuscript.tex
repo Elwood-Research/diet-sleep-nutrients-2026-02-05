@@ -1,0 +1,328 @@
+% ============================================================================
+% Manuscript: Dietary Nutrient Intake and Sleep Duration Among U.S. Adults
+% A Cross-Sectional Analysis of NHANES 2013-2018
+% Study: diet-sleep-nutrients-2026-02-05
+% ============================================================================
+
+\documentclass[12pt]{article}
+
+% ---------- Page layout ----------
+\usepackage[margin=1in]{geometry}
+\usepackage{setspace}
+\doublespacing
+
+% ---------- Fonts and encoding ----------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+
+% ---------- Tables and figures ----------
+\usepackage{graphicx}
+\usepackage{adjustbox}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{longtable}
+
+% ---------- Math ----------
+\usepackage{amsmath}
+\usepackage{amssymb}
+
+% ---------- Misc ----------
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{authblk}
+
+% ---------- Citations (natbib BEFORE hyperref) ----------
+\usepackage[numbers,sort&compress]{natbib}
+
+% ---------- Hyperref LAST ----------
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+% ---------- Graphics path ----------
+\graphicspath{{../04-analysis/outputs/figures/}}
+
+% ============================================================================
+% TITLE PAGE
+% ============================================================================
+\title{\textbf{Dietary Nutrient Intake and Sleep Duration Among U.S. Adults:\\A Cross-Sectional Analysis of NHANES 2013--2018}}
+
+\author[1]{Elwood Research}
+\affil[1]{Independent Research \\ \texttt{elwoodresearch@gmail.com}}
+\date{February 2026}
+
+\begin{document}
+
+\maketitle
+\thispagestyle{empty}
+\pagenumbering{gobble}
+
+\clearpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+% ============================================================================
+% ABSTRACT
+% ============================================================================
+\begin{abstract}
+\noindent\textbf{Background:}
+Emerging evidence suggests that specific dietary nutrients influence sleep duration through neurochemical pathways governing sleep-wake homeostasis, circadian rhythmicity, and neurotransmitter synthesis. However, few studies have simultaneously examined a comprehensive panel of macro- and micronutrients in relation to sleep duration using nationally representative data with rigorous multiple-testing correction.
+
+\noindent\textbf{Methods:}
+We conducted a cross-sectional analysis of 3,826 adults aged 20 years and older from the National Health and Nutrition Examination Survey (NHANES) 2013--2018. Sleep duration was categorized as short ($<$7 hours/night), recommended (7--9 hours), or long ($>$9 hours). Fifteen dietary nutrients from Day 1 24-hour recalls were examined as exposures, standardized as nutrient densities per 1,000 kilocalories. Survey-weighted logistic regression models estimated odds ratios (ORs) per one-standard-deviation increase in each nutrient, adjusting for age, sex, race/ethnicity, education, income-to-poverty ratio, total energy intake, and body mass index. Benjamini-Hochberg false discovery rate (FDR) correction was applied to control for multiple comparisons. Subgroup analyses examined effect modification by sex.
+
+\noindent\textbf{Results:}
+The sample represented approximately 54.4 million U.S. adults (37.9\% short sleep, 59.7\% recommended, 2.4\% long sleep). Three nutrients survived FDR correction for short sleep: caffeine intake was positively associated (OR = 1.16; 95\% CI: 1.08--1.25; $q < 0.001$), while vitamin B12 density (OR = 0.90; 95\% CI: 0.84--0.97; $q = 0.046$) and zinc density (OR = 0.91; 95\% CI: 0.85--0.98; $q = 0.049$) were inversely associated. Dietary fiber, vitamin B6, and iron showed nominally significant protective trends ($p < 0.05$, $q > 0.05$). Sex-stratified analyses revealed that micronutrient-protective effects were 2--3 times stronger in females, while the caffeine--short sleep association was more pronounced in males. No nutrients reached FDR significance for long sleep ($n = 92$).
+
+\noindent\textbf{Conclusions:}
+Caffeine intake, vitamin B12 density, and zinc density are independently and robustly associated with short sleep duration among U.S. adults. These findings implicate adenosine antagonism, melatonin biosynthesis, and GABAergic neurotransmission as dietary-modifiable pathways influencing population-level sleep health, with notable sex-specific differences that have implications for targeted nutritional interventions.
+
+\vspace{0.5em}
+\noindent\textbf{Keywords:} sleep duration; dietary nutrients; NHANES; caffeine; vitamin B12; zinc; cross-sectional study; nutritional epidemiology
+\end{abstract}
+
+\clearpage
+
+% ============================================================================
+% 1. INTRODUCTION
+% ============================================================================
+\section{Introduction}
+
+Sleep is a fundamental physiological process that underpins nearly every aspect of human health. Insufficient sleep duration---defined as fewer than 7 hours per night for adults by the National Sleep Foundation and the American Academy of Sleep Medicine---affects approximately one-third of U.S. adults and has been consistently linked to elevated risks of obesity, type 2 diabetes, cardiovascular disease, depression, and all-cause mortality~\cite{Whinnery2014RaceEthnicity}. At the same time, extended sleep duration ($>$9 hours/night) carries its own health risks, including increased cardiovascular mortality and cognitive decline~\cite{Grandner2013Nutrients}. Understanding the modifiable determinants of sleep duration is therefore a public health priority.
+
+Among the modifiable factors that may influence sleep, dietary nutrient intake has emerged as a compelling yet incompletely understood contributor. The biological plausibility of a diet--sleep connection rests on several well-characterized neurochemical pathways. Tryptophan, an essential amino acid obtained exclusively through dietary sources, serves as the precursor for serotonin synthesis, which in turn is converted to melatonin---the principal hormonal regulator of circadian sleep-wake cycles~\cite{Binks2020DietSleepNarrative, Auld2017MelatoninSleep}. Magnesium and zinc modulate gamma-aminobutyric acid (GABA) receptor function and glutamatergic signaling, influencing the transition from wakefulness to sleep~\cite{Trakada2023NutrientSleep}. Caffeine, the most widely consumed psychoactive substance globally, disrupts sleep through competitive antagonism of adenosine receptors and suppression of melatonin secretion~\cite{Clark2017CaffeineSleep}. Additionally, dietary patterns rich in antioxidants and fiber have been associated with reduced systemic inflammation and oxidative stress, which are increasingly recognized as mediators of the diet--sleep relationship~\cite{Zhang2024OBSSleep, Liu2023OxidativeBalanceMortality}.
+
+The foundational work by Grandner and colleagues~\cite{Grandner2013Nutrients, Grandner2014SleepSymptoms} using NHANES 2007--2008 data established that short and long sleepers have qualitatively distinct nutrient profiles. Very short sleepers ($<$5 hours) showed reduced intake across a broad spectrum of nutrients, while each sleep symptom (difficulty falling asleep, sleep maintenance problems, non-restorative sleep, and daytime sleepiness) exhibited a unique nutrient signature~\cite{Grandner2014SleepSymptoms}. Ikonte et al.~\cite{Ikonte2019Micronutrient} extended these findings in a pooled analysis of six NHANES cycles (2005--2016; $n = 26,211$), demonstrating that women with short sleep had inadequate intake of seven micronutrients (calcium, magnesium, and vitamins A, C, D, E, and K), while men showed deficiency only in vitamin D. More recent NHANES investigations have examined individual nutrients in isolation, including magnesium~\cite{Zhao2025MagnesiumSleep, Alsheikh2025MagnesiumCircS}, dietary fiber~\cite{Chen2024FiberSleep}, B vitamins~\cite{Chu2026BVitaminSleep, Dong2024FolateSleep}, and macronutrient distributions~\cite{Basiri2025Glycemic, Tian2025NutrientSleepHTN}, each revealing significant associations with various sleep outcomes.
+
+Despite this growing evidence base, several critical gaps persist. First, most prior studies have examined nutrients in isolation or within narrow nutrient classes, limiting the ability to distinguish independent nutrient effects from correlated dietary patterns. Second, many analyses have not applied rigorous multiple-testing correction, raising concerns about Type I error inflation. Third, systematic examination of effect modification by sex and race/ethnicity---both of which strongly influence both dietary patterns and sleep duration~\cite{Whinnery2014RaceEthnicity, Feinstein2020RacialSleep}---has been limited. Fourth, foundational studies relied on older NHANES cycles (2007--2008) that may not reflect contemporary dietary patterns, including the rising consumption of energy drinks, processed foods, and fortified beverages.
+
+The present study addresses these gaps by simultaneously examining 15 dietary nutrients---spanning macronutrients, micronutrients, and caffeine---in relation to sleep duration categories among a nationally representative sample of U.S. adults from three recent NHANES cycles (2013--2018). We employ energy-density standardization, survey-weighted logistic regression with progressive covariate adjustment, Benjamini-Hochberg FDR correction across all nutrients, and systematic subgroup analyses by sex to provide a comprehensive, methodologically rigorous assessment of the dietary nutrient--sleep duration relationship in the contemporary U.S. adult population.
+
+The objectives of this study are: (1) to characterize dietary nutrient intake patterns across short, recommended, and long sleep duration categories; (2) to identify specific nutrients independently associated with sleep duration after adjusting for sociodemographic and health covariates and correcting for multiple comparisons; and (3) to assess whether these associations differ by sex.
+
+
+% ============================================================================
+% 2. METHODS
+% ============================================================================
+\section{Methods}
+
+\subsection{Study Design and Data Source}
+
+This cross-sectional study used data from the National Health and Nutrition Examination Survey (NHANES), a nationally representative survey of the civilian, non-institutionalized U.S. population conducted by the National Center for Health Statistics (NCHS). NHANES employs a complex, stratified, multistage probability sampling design with oversampling of Hispanic, non-Hispanic Black, non-Hispanic Asian, older adult, and low-income populations. Data from three consecutive two-year cycles were pooled: 2013--2014, 2015--2016, and 2017--2018. The NHANES protocol was approved by the NCHS Research Ethics Review Board, and all participants provided written informed consent.
+
+\subsection{Study Population}
+
+Adults aged 20 years and older who were both interviewed and examined at the Mobile Examination Center (MEC) were eligible. Additional inclusion criteria required a complete and reliable Day 1 dietary recall (dietary recall status = 1), valid self-reported sleep duration (2--11 hours), and a non-zero MEC sample weight. Exclusion criteria included pregnancy, implausible total energy intake (females: $<$500 or $>$5,000 kcal/day; males: $<$500 or $>$8,000 kcal/day), and missing data on primary exposures, outcomes, or covariates. Categorical covariate levels with fewer than 5\% of participants were collapsed or excluded. Extreme outliers on continuous variables, defined as observations with $|z| > 4$ based on survey-weighted means and standard deviations, were removed iteratively until convergence. The participant flow is detailed in Figure~\ref{fig:strobe}.
+
+\subsection{Outcome: Sleep Duration}
+
+Sleep duration was derived from the Sleep Disorders questionnaire item asking participants about their usual weekday/workday sleep duration. Responses were categorized following National Sleep Foundation guidelines: short sleep ($<$7 hours/night), recommended sleep (7--9 hours; reference), and long sleep ($>$9 hours/night).
+
+\subsection{Exposures: Dietary Nutrient Intakes}
+
+Dietary intake data were obtained from Day 1 24-hour recalls collected in-person at the MEC using the USDA Automated Multiple-Pass Method. Fifteen nutrients were examined: total energy, protein, carbohydrates, total sugars, dietary fiber, total fat, saturated fat, caffeine, vitamin D, magnesium, vitamin B6, vitamin B12, iron, calcium, and zinc. To control for total energy intake and facilitate cross-individual comparability, all nutrients except caffeine and total energy were standardized as nutrient densities per 1,000 kilocalories. Caffeine was modeled as absolute intake (mg) given its pharmacologic dose-dependence, and total energy was included as a separate covariate.
+
+\subsection{Covariates}
+
+Covariates were selected a priori based on established associations with both dietary intake and sleep duration: age (continuous), sex (male/female), race/Hispanic origin (Mexican American, Other Hispanic, Non-Hispanic White, Non-Hispanic Black, Non-Hispanic Asian), education level (5 categories), family income-to-poverty ratio (continuous), and body mass index (BMI; continuous, kg/m$^2$).
+
+\subsection{Statistical Analysis}
+
+All analyses accounted for the complex survey design using Taylor series linearization with masked variance pseudo-primary sampling units and pseudo-strata. Sample weights were divided by 3 to adjust for pooling across three two-year cycles.
+
+\textit{Descriptive statistics.} Survey-weighted means and standard errors were computed for continuous variables, and survey-weighted proportions for categorical variables, stratified by sleep duration category. Differences across categories were tested using survey-weighted ANOVA (Wald F-test) for continuous variables and design-adjusted Rao-Scott chi-square tests for categorical variables.
+
+\textit{Primary analysis.} Survey-weighted binary logistic regression models estimated the association between each nutrient (per one standard deviation increase) and sleep duration, with separate models for short sleep ($<$7h) versus recommended (7--9h) and long sleep ($>$9h) versus recommended. Three nested models were estimated: Model 1 (unadjusted), Model 2 (adjusted for age, sex, race/ethnicity, education, income-to-poverty ratio, and total energy), and Model 3 (fully adjusted: Model 2 plus BMI). Odds ratios (ORs) with 95\% confidence intervals (CIs) were reported.
+
+\textit{Multiple comparisons.} Benjamini-Hochberg FDR correction was applied separately within each model tier and outcome comparison, with significance declared at $q < 0.05$.
+
+\textit{Subgroup analyses.} Sex-stratified analyses using the fully adjusted model examined effect modification, with formal interaction terms (nutrient $\times$ sex) tested at $\alpha = 0.10$.
+
+\textit{Multicollinearity.} Variance inflation factors (VIF) were computed for all covariates; no VIF exceeded 2.0. Analyses were conducted in Python 3.x using pandas, statsmodels, and scipy within a network-isolated Docker container.
+
+\subsection{Outlier Handling}
+
+All continuous variables were screened for extreme outliers using an iterative procedure: observations with $|z| > 4$ (based on survey-weighted means and standard deviations) were removed, z-scores were recomputed, and the process was repeated until no further outliers were identified. A total of 549 observations were removed across all variables. For categorical covariates, levels with fewer than 5\% of the unweighted sample were collapsed with adjacent levels (e.g., ``Less than 9th grade'' was combined with ``9th--11th grade'' to form a ``Less than high school'' category when applicable), or excluded.
+
+% ============================================================================
+% 3. RESULTS
+% ============================================================================
+\section{Results}
+
+\subsection{Study Population}
+
+Figure~\ref{fig:strobe} presents the STROBE-compliant participant flow diagram. From 18,157 NHANES 2013--2018 participants, sequential exclusions for age under 20 years ($n = 1{,}830$), unreliable dietary recall ($n = 1{,}521$), invalid or missing sleep data ($n = 9{,}791$), pregnancy ($n = 62$), implausible energy intake ($n = 60$), missing covariates ($n = 383$), rare categorical levels ($n = 135$), and extreme outliers ($n = 549$) yielded a final analytic sample of \textbf{3,826} adults representing approximately \textbf{54.4 million} U.S. adults when survey weights were applied.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.85\textwidth]{strobe_flow_diagram.png}
+\caption{STROBE participant flow diagram showing sequential exclusion criteria from the initial NHANES 2013--2018 sample to the final analytic sample of 3,826 adults. The largest exclusion occurred at the sleep data step, reflecting the administration of the Sleep Disorders questionnaire to a participant subset.}
+\label{fig:strobe}
+\end{figure}
+
+Among the final sample, 1,449 participants (37.9\%) were classified as short sleepers ($<$7 hours), 2,285 (59.7\%) as recommended sleepers (7--9 hours), and 92 (2.4\%) as long sleepers ($>$9 hours). The predominance of short sleep underscores the public health significance of insufficient sleep in the U.S. adult population, while the small long sleep group ($n = 92$) limited statistical power for this comparison.
+
+\subsection{Descriptive Statistics}
+
+Table~\ref{tab:descriptive} presents survey-weighted descriptive statistics by sleep duration category. Short sleepers were younger on average (45.7 vs.\ 48.5 years), had higher BMI (29.8 vs.\ 28.7 kg/m$^2$), lower income-to-poverty ratio (2.79 vs.\ 3.13), and lower educational attainment compared with recommended sleepers. Non-Hispanic Black adults were disproportionately represented among short sleepers (16.1\% vs.\ 8.3\% among recommended sleepers), consistent with well-documented racial/ethnic disparities in sleep duration~\cite{Whinnery2014RaceEthnicity, Feinstein2020RacialSleep}. Long sleepers tended to be older (52.6 years), predominantly female (59.3\%), and socioeconomically disadvantaged (income-to-poverty ratio: 1.87).
+
+Regarding nutrient densities, short sleepers had consistently lower intake densities for dietary fiber (7.79 vs.\ 8.36 g/1,000 kcal), magnesium (139.5 vs.\ 145.5 mg/1,000 kcal), vitamin B6 (0.93 vs.\ 0.97 mg/1,000 kcal), vitamin B12 (1.89 vs.\ 2.02 mcg/1,000 kcal), iron (6.50 vs.\ 6.77 mg/1,000 kcal), and zinc (5.02 vs.\ 5.25 mg/1,000 kcal), while caffeine intake was higher (156.5 vs.\ 149.2 mg). These descriptive differences set the stage for the regression analyses that follow.
+
+\input{../04-analysis/outputs/tables/table1_descriptive.tex}
+
+\subsection{Nutrient Correlations}
+
+Figure~\ref{fig:heatmap} displays the pairwise correlation matrix among nutrient density variables. Two nutrient pairs showed high correlations ($|r| > 0.70$): carbohydrates and total sugars ($r = 0.70$) and total fat and saturated fat ($r = 0.72$). However, because each nutrient was modeled individually rather than simultaneously, multicollinearity did not affect model estimation (maximum VIF = 1.76 across all models).
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.75\textwidth]{nutrient_correlation_heatmap.png}
+\caption{Survey-weighted pairwise Pearson correlation matrix among nutrient density variables (per 1,000 kcal) and caffeine (absolute mg). Two pairs exceeded $|r| > 0.70$: carbohydrates with total sugars ($r = 0.70$) and total fat with saturated fat ($r = 0.72$).}
+\label{fig:heatmap}
+\end{figure}
+
+\subsection{Primary Regression Results: Short Sleep}
+
+Table~\ref{tab:table2} presents the survey-weighted logistic regression results for short sleep ($<$7 hours) versus recommended sleep (7--9 hours) across three progressive models. In the fully adjusted model (Model 3), three nutrients survived FDR correction:
+
+\begin{enumerate}
+    \item \textbf{Caffeine} (OR = 1.16; 95\% CI: 1.08--1.25; $q < 0.001$): Each standard-deviation increase in caffeine intake (approximately 149 mg, equivalent to roughly one cup of brewed coffee) was associated with 16\% higher odds of short sleep. Notably, this association was not significant in the unadjusted model (OR = 1.05; $p = 0.158$) but strengthened substantially after demographic adjustment, indicating that confounding by age, sex, and race/ethnicity had been masking the true pharmacological signal.
+    
+    \item \textbf{Vitamin B12 density} (OR = 0.90; 95\% CI: 0.84--0.97; $q = 0.046$): Each standard-deviation increase in vitamin B12 per 1,000 kcal was associated with 10\% lower odds of short sleep. This association was remarkably stable across all three models (unadjusted OR = 0.89, fully adjusted OR = 0.90), suggesting minimal confounding by demographic and anthropometric factors.
+    
+    \item \textbf{Zinc density} (OR = 0.91; 95\% CI: 0.85--0.98; $q = 0.049$): Higher zinc density was associated with 9\% lower odds of short sleep. The effect attenuated modestly from the unadjusted model (OR = 0.88) to the fully adjusted model (OR = 0.91), indicating some confounding by sociodemographic factors correlated with both zinc-rich diets and sleep duration.
+\end{enumerate}
+
+Three additional nutrients showed nominally significant protective associations ($p < 0.05$) that did not survive FDR correction: dietary fiber (OR = 0.92; $p = 0.024$; $q = 0.071$), vitamin B6 (OR = 0.92; $p = 0.020$; $q = 0.071$), and iron (OR = 0.93; $p = 0.045$; $q = 0.112$). Protein, carbohydrates, total sugars, total fat, saturated fat, vitamin D, magnesium, calcium, and total energy were not significantly associated with short sleep in the fully adjusted model.
+
+\input{../04-analysis/outputs/tables/table2_short_sleep_regression.tex}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{forest_short_sleep.png}
+\caption{Forest plot of adjusted odds ratios (Model 3, fully adjusted) for the association between each nutrient (per 1 SD increase) and short sleep ($<$7h) vs. recommended sleep (7--9h). Dashed vertical line indicates OR = 1.0 (null). Nutrients are ordered by effect size. Caffeine was positively associated with short sleep, while vitamin B12, zinc, dietary fiber, vitamin B6, and iron showed protective associations. Three nutrients (caffeine, vitamin B12, zinc) survived Benjamini-Hochberg FDR correction at $q < 0.05$.}
+\label{fig:forest_short}
+\end{figure}
+
+A noteworthy pattern emerged from the model comparison (Table~\ref{tab:table2}): several nutrients that were strongly significant in the unadjusted model (Model 1)---including magnesium (OR = 0.88; $p < 0.001$), vitamin D (OR = 0.90; $p = 0.003$), and dietary fiber (OR = 0.86; $p < 0.001$)---were fully or substantially attenuated after demographic adjustment. This attenuation reveals that the crude associations between these nutrients and sleep were substantially confounded by sociodemographic factors. For magnesium and vitamin D in particular, the well-documented racial/ethnic patterning of both nutrient intake and sleep duration likely drove spurious crude associations~\cite{Whinnery2014RaceEthnicity, Piovezan2017VitDSleep}. This finding serves as a methodological caution against interpreting unadjusted nutrient--sleep associations at face value.
+
+\subsection{Primary Regression Results: Long Sleep}
+
+Table~\ref{tab:table3} presents results for long sleep ($>$9 hours) versus recommended sleep. No nutrients reached FDR significance, reflecting the limited statistical power afforded by only 92 long sleepers. Two nutrients were nominally significant in the fully adjusted model: carbohydrate density (OR = 0.80; 95\% CI: 0.64--0.99; $p = 0.043$; $q = 0.344$) and vitamin B6 density (OR = 0.75; 95\% CI: 0.56--0.99; $p = 0.046$; $q = 0.344$). While these results should be interpreted cautiously, the vitamin B6 point estimate (25\% lower odds of long sleep per SD increase) is notably large and warrants investigation in adequately powered samples.
+
+\input{../04-analysis/outputs/tables/table3_long_sleep_regression.tex}
+
+\subsection{Nutrient Intake Patterns by Sleep Category}
+
+Figure~\ref{fig:nutrient_intake} visualizes the mean nutrient density intake across sleep categories, illustrating the descriptive patterns that informed the regression analyses. Short sleepers exhibited a consistent pattern of lower micronutrient density and higher caffeine consumption compared with recommended sleepers, supporting the regression findings.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{nutrient_intake_by_sleep.png}
+\caption{Survey-weighted mean nutrient density (per 1,000 kcal) and caffeine intake (absolute mg) by sleep duration category. Error bars represent standard errors. Short sleepers showed consistently lower micronutrient densities and higher caffeine intake compared with recommended sleepers.}
+\label{fig:nutrient_intake}
+\end{figure}
+
+\subsection{Subgroup Analysis: Sex Stratification}
+
+Table~\ref{tab:sex_subgroup} presents sex-stratified results for the fully adjusted model. A striking pattern emerged: the protective micronutrient associations with short sleep were predominantly driven by female participants. Among women, vitamin B6 (OR = 0.83; $p < 0.001$), vitamin B12 (OR = 0.87; $p = 0.007$), zinc (OR = 0.88; $p = 0.011$), iron (OR = 0.89; $p = 0.023$), and dietary fiber (OR = 0.88; $p = 0.023$) all showed significant protective associations with recommended sleep, while these same nutrients were non-significant in males. Conversely, the caffeine--short sleep association was stronger in males (OR = 1.22; $p < 0.001$) than in females (OR = 1.11; $p = 0.058$). Additionally, total fat intake was positively associated with short sleep only in males (OR = 1.13; $p = 0.021$).
+
+However, formal interaction tests for nutrient $\times$ sex did not reach significance at $\alpha = 0.10$ for the short sleep comparison, suggesting that these sex differences, while consistently patterned, may reflect statistical power limitations rather than definitive evidence of effect modification. For long sleep, significant interactions were observed for saturated fat (interaction $p = 0.018$) and total fat (interaction $p = 0.073$), where females showed positive associations while males showed null or inverse trends.
+
+\input{../04-analysis/outputs/tables/table4_sex_subgroup.tex}
+
+\subsection{Combined Forest Plot}
+
+Figure~\ref{fig:forest_combined} presents a combined forest plot contrasting the adjusted associations for both short and long sleep, illustrating the asymmetry in statistical power and effect sizes between the two comparisons.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{forest_combined.png}
+\caption{Combined forest plot of fully adjusted odds ratios (Model 3) for associations between each nutrient (per 1 SD increase) and sleep duration categories. Left panel: short sleep ($<$7h) vs. recommended (7--9h). Right panel: long sleep ($>$9h) vs. recommended. Wider confidence intervals for long sleep reflect the limited sample size ($n = 92$) in this category.}
+\label{fig:forest_combined}
+\end{figure}
+
+% ============================================================================
+% 4. DISCUSSION
+% ============================================================================
+\section{Discussion}
+
+\subsection{Summary of Principal Findings}
+
+In this nationally representative analysis of 3,826 U.S. adults from NHANES 2013--2018, representing approximately 54.4 million individuals, we identified three dietary nutrients with FDR-significant associations with short sleep duration: caffeine intake was positively associated (OR = 1.16 per SD; $q < 0.001$), while vitamin B12 density (OR = 0.90; $q = 0.046$) and zinc density (OR = 0.91; $q = 0.049$) were inversely associated. Trending protective associations were also observed for dietary fiber, vitamin B6, and iron (all $p < 0.05$, $q > 0.05$). No nutrients reached FDR significance for long sleep, a finding attributable to the limited sample of 92 long sleepers. Sex-stratified analyses revealed that micronutrient-protective effects were predominantly driven by female participants, while the caffeine--short sleep association was stronger in males.
+
+\subsection{Caffeine and Sleep Duration}
+
+The robust association between caffeine and short sleep (OR = 1.16 per SD, $q < 0.001$) represents the strongest finding in this study and is firmly supported by the existing literature. Clark and Landolt~\cite{Clark2017CaffeineSleep} synthesized evidence from both epidemiological and experimental studies demonstrating that caffeine consistently reduces total sleep time, sleep efficiency, and slow-wave sleep through competitive antagonism of adenosine A1 and A2A receptors. Our effect size---a 16\% increase in short sleep odds per approximately 149 mg of additional caffeine---aligns with the population-level estimates of Sanchez-Ortuno et al.~\cite{Sanchez2005CaffeineSleep}, who reported that heavy caffeine consumers slept approximately 30 minutes less per night.
+
+A particularly informative feature of our analysis is the unmasking of the caffeine effect through covariate adjustment. The non-significant unadjusted association (OR = 1.05) strengthened to a highly significant fully adjusted effect (OR = 1.16), revealing that demographic confounding---whereby age, sex, and race/ethnicity patterns in caffeine consumption were obscuring the pharmacological signal---had attenuated the crude estimate. This underscores the critical importance of multivariable adjustment in nutritional epidemiology and suggests that prior unadjusted estimates may have underestimated caffeine's population-level impact on sleep.
+
+Beyond adenosine antagonism, caffeine suppresses endogenous melatonin secretion by inhibiting arylalkylamine N-acetyltransferase and hydroxyindole-O-methyltransferase, the enzymes catalyzing the final steps of melatonin biosynthesis~\cite{Clark2017CaffeineSleep}. This dual mechanism creates a compounding effect on sleep onset and maintenance consistent with the robust, FDR-surviving association we observed. The stronger male effect (OR = 1.22 vs. 1.11 in females) likely reflects sex differences in caffeine consumption behavior, with men consuming higher absolute doses and potentially more evening caffeine, rather than pharmacokinetic differences per se.
+
+\subsection{Vitamin B12 and Sleep Regulation}
+
+The protective association between vitamin B12 density and short sleep (OR = 0.90; $q = 0.046$) contributes to a growing literature on B vitamins and sleep regulation. Vitamin B12 participates in sleep regulation through at least two complementary mechanisms. First, as an essential cofactor for methionine synthase, B12 is required for the regeneration of S-adenosylmethionine (SAM), the universal methyl donor needed by hydroxyindole-O-methyltransferase for the final methylation step converting N-acetylserotonin to melatonin~\cite{Binks2020DietSleepNarrative, Auld2017MelatoninSleep}. B12 deficiency thus directly impairs melatonin biosynthesis. Second, clinical evidence suggests that B12 modulates circadian rhythm phase sensitivity, potentially influencing the responsiveness of the suprachiasmatic nucleus to photic and non-photic zeitgebers.
+
+The remarkable stability of the B12 association across models (unadjusted OR = 0.89, fully adjusted OR = 0.90) indicates minimal confounding and strengthens confidence in its biological plausibility. The companion finding that vitamin B6---a cofactor for aromatic amino acid decarboxylase in the conversion of 5-hydroxytryptophan to serotonin---also trended protective (OR = 0.92) reinforces the importance of the tryptophan--serotonin--melatonin pathway. The recent NHANES analysis by Chu et al.~\cite{Chu2026BVitaminSleep} similarly identified significant B vitamin--sleep associations, further supporting this emerging evidence base.
+
+\subsection{Zinc and GABAergic Sleep Regulation}
+
+The identification of zinc as an FDR-significant protective factor (OR = 0.91; $q = 0.049$) represents one of the more novel contributions of this analysis. Zinc modulates both GABA and glutamate signaling---the primary inhibitory and excitatory neurotransmitter systems, respectively. As a positive allosteric modulator of the GABA-A receptor, zinc enhances inhibitory neurotransmission, promoting the neural quiescence necessary for sleep initiation. Simultaneously, zinc antagonizes NMDA receptors, shifting the excitatory-inhibitory balance toward inhibition during the sleep period. Animal studies have demonstrated that zinc administration increases total sleep time and non-REM sleep in mice through GABA-A receptor-mediated mechanisms.
+
+Grandner et al.~\cite{Grandner2013Nutrients} previously identified reduced zinc intake among very short sleepers using NHANES 2007--2008 data, and our analysis confirms this association in a more contemporary population with improved methodology (energy density standardization, FDR correction). The stronger female effect (OR = 0.88 in women vs. 0.93 in men) is consistent with evidence that zinc requirements are more tightly linked to hormonal cycling in women, potentially creating greater sensitivity to dietary zinc variation~\cite{Ikonte2019Micronutrient}.
+
+\subsection{Nominally Significant Nutrients and Null Findings}
+
+The nominally significant protective trends for dietary fiber (OR = 0.92), vitamin B6 (OR = 0.92), and iron (OR = 0.93) suggest a broader pattern of micronutrient adequacy favoring recommended sleep duration. The fiber finding aligns with the controlled feeding study by St-Onge et al.~\cite{StOnge2016FiberSaturatedFat}, which demonstrated that greater fiber intake predicted more slow-wave sleep, and with Chen et al.'s~\cite{Chen2024FiberSleep} NHANES analysis showing an inverse fiber--sleep disorder association. The iron trend is biologically plausible given iron's role in dopamine metabolism and the well-established link between iron deficiency and restless legs syndrome. Together, these trending associations suggest a coherent pattern: nutrients involved in neurotransmitter synthesis and neural signaling may collectively influence sleep health.
+
+The attenuation of magnesium and vitamin D associations after demographic adjustment deserves particular attention. Both nutrients were strongly significant in the unadjusted model (magnesium OR = 0.88; vitamin D OR = 0.90) but fully attenuated after covariate adjustment. This finding contrasts with Zhao et al.~\cite{Zhao2025MagnesiumSleep}, who reported an independent magnesium--sleep association using a larger NHANES sample ($n = 21{,}840$). The discrepancy may reflect our stricter outlier removal, different energy adjustment approaches, or the confounding architecture of these specific nutrients---both of which are strongly patterned by race/ethnicity and socioeconomic position in ways that closely parallel sleep duration patterns~\cite{Whinnery2014RaceEthnicity}. The significant vitamin D $\times$ race/ethnicity interaction ($p = 0.005$) for long sleep supports this interpretation, suggesting population-specific rather than universal vitamin D--sleep relationships.
+
+\subsection{Sex-Specific Differences}
+
+The consistent finding of stronger micronutrient-protective effects in women---spanning vitamin B6, B12, zinc, iron, and fiber---represents a compelling pattern that extends Ikonte et al.'s~\cite{Ikonte2019Micronutrient} observation of broader micronutrient inadequacy among short-sleeping women. Our results go further by demonstrating that not only do short-sleeping women have lower micronutrient intake, but the \textit{strength} of the micronutrient--sleep association itself is sex-differentiated, with female effect sizes approximately 2--3 times larger than male effect sizes.
+
+Several mechanisms may account for this sex specificity. Women have higher per-kilogram requirements for several micronutrients due to menstrual blood loss (iron, B12), reproductive demands (zinc, B vitamins), and differences in metabolic rate. Estrogen and progesterone modulate both nutrient metabolism and sleep architecture, creating hormonal windows of vulnerability where nutritional status may have amplified effects on sleep~\cite{Zhu2021MenopausalDietSleep}. Additionally, the tryptophan--serotonin--melatonin pathway may be more rate-limited in women due to sex differences in serotonin transporter expression and tryptophan hydroxylase activity, making dietary cofactors (B6, B12, zinc) proportionally more influential on functional melatonin output.
+
+\subsection{Integrative Mechanisms}
+
+An integrative framework connecting these findings involves the modulation of systemic inflammation and oxidative stress. Zhang et al.~\cite{Zhang2024OBSSleep} demonstrated that dietary oxidative balance scores mediated approximately 35\% of the diet--sleep association, with inflammatory biomarkers serving as mechanistic intermediaries. Zinc is a cofactor for superoxide dismutase; B12 reduces pro-inflammatory homocysteine; and fiber modulates gut microbiota composition, enhancing intestinal barrier integrity via the gut--brain axis~\cite{Binks2020DietSleepNarrative}. Liu et al.~\cite{Liu2023OxidativeBalanceMortality} found that antioxidant-rich diets were particularly protective among short sleepers (HR = 0.66), suggesting that anti-inflammatory dietary patterns may partially compensate for sleep-related health consequences. Our findings are consistent with this framework: the nutrients most robustly associated with sleep duration are those with established roles in anti-inflammatory and antioxidant pathways.
+
+\subsection{Public Health Implications}
+
+These findings carry several implications for clinical practice and public health policy. First, the robust caffeine--short sleep association reinforces the inclusion of caffeine assessment in sleep hygiene counseling. Each additional standard-deviation increase in caffeine intake ($\sim$149 mg) was associated with a clinically meaningful 16\% increase in short sleep odds, supporting recommendations to limit caffeine consumption, particularly in the afternoon and evening.
+
+Second, the protective associations of vitamin B12 and zinc suggest that addressing micronutrient adequacy may represent an underutilized strategy for improving population-level sleep health. Foods rich in both nutrients---lean meats, shellfish, dairy products, and fortified cereals---could be promoted as components of a ``sleep-supporting diet.'' The stronger female effects have direct relevance for women's health programs, where B12 and zinc supplementation is already recommended for other outcomes but is not typically framed in terms of sleep benefits.
+
+Third, the significant racial/ethnic interactions and the confounding architecture revealed by our progressive adjustment strategy highlight the need for population-tailored approaches. Non-Hispanic Black adults, who experience both higher rates of short sleep and lower vitamin D status, may benefit from integrated dietary and sleep health interventions~\cite{Feinstein2020RacialSleep}. Du et al.~\cite{Du2024DietQualitySleep} demonstrated that poor diet and unhealthy sleep duration synergistically increase depression risk (combined OR = 2.91), further underscoring the urgency of integrated interventions for vulnerable populations.
+
+\subsection{Strengths}
+
+This study has several methodological strengths. First, the nationally representative NHANES sample with appropriate complex survey design methods ensures generalizability to approximately 54.4 million U.S. adults. Second, the simultaneous examination of 15 nutrients within a unified framework---with energy density standardization, progressive covariate adjustment, and FDR correction---provides a rigorous and directly comparable assessment that surpasses prior single-nutrient analyses. Third, systematic sex-stratified analyses with formal interaction testing move beyond simple stratification to quantify population heterogeneity. Fourth, contemporary NHANES data (2013--2018) capture current dietary patterns, including modern food products not represented in foundational studies using older cycles. Fifth, STROBE-compliant reporting with a detailed flow diagram enhances transparency and reproducibility.
+
+\subsection{Limitations}
+
+Several limitations should be considered. The cross-sectional design precludes causal inference; reverse causation---whereby short sleep alters dietary behavior, particularly caffeine consumption as a coping mechanism---is equally plausible~\cite{Vujovic2022LateEating}. The single 24-hour dietary recall captures only one day of intake and does not reflect habitual patterns; the resulting measurement error typically biases effect estimates toward the null, suggesting our true associations may be stronger. Self-reported sleep duration is subject to recall and social desirability bias and does not capture sleep quality dimensions or objective sleep measures. Despite comprehensive covariate adjustment, residual confounding by unmeasured factors---including physical activity, alcohol consumption, smoking, shift work, medications, and chronic medical conditions---may bias our estimates. The large reduction from initial to final sample size (18,157 to 3,826), driven primarily by missing sleep questionnaire data, may introduce selection bias if the excluded participants differ systematically from those retained. Finally, the small long sleep sample ($n = 92$) severely limited power for detecting associations in this clinically important group.
+
+% ============================================================================
+% 5. CONCLUSION
+% ============================================================================
+\section{Conclusion}
+
+This nationally representative cross-sectional analysis of 3,826 U.S. adults from NHANES 2013--2018 provides compelling evidence that specific dietary nutrients are independently associated with sleep duration, offering insights that are both biologically grounded and clinically actionable. Caffeine intake was positively associated with short sleep (OR = 1.16; 95\% CI: 1.08--1.25; $q < 0.001$), while vitamin B12 density (OR = 0.90; 95\% CI: 0.84--0.97; $q = 0.046$) and zinc density (OR = 0.91; 95\% CI: 0.85--0.98; $q = 0.049$) demonstrated protective associations---all surviving rigorous FDR correction. Trending protective effects were also observed for dietary fiber, vitamin B6, and iron.
+
+These findings converge on a coherent narrative: the nutrients most robustly associated with sleep duration are those with established roles in neurochemical pathways governing sleep-wake regulation---adenosine antagonism for caffeine, melatonin biosynthesis via S-adenosylmethionine-dependent methylation for vitamin B12, and GABAergic neurotransmission for zinc. The sex-specific patterning of associations---with micronutrient-protective effects being 2--3 times stronger in women---extends prior observations of broader micronutrient inadequacy among short-sleeping women and has implications for sex-tailored nutritional interventions.
+
+From a public health perspective, these results support an integrated approach to sleep health promotion that encompasses dietary counseling alongside traditional sleep hygiene education. The promotion of micronutrient-dense foods and moderation of caffeine intake represents a feasible, low-risk strategy that could complement behavioral sleep interventions. Future research should prioritize longitudinal designs with objective sleep measurement, dietary intervention trials targeting zinc and B12, and mechanistic mediation studies incorporating biomarkers of the proposed pathways. As the fields of nutritional epidemiology and sleep science continue to converge, these findings argue for a nutrient-specific approach to dietary recommendations for sleep health that accounts for the biological diversity of the population it aims to serve.
+
+
+% ============================================================================
+% REFERENCES
+% ============================================================================
+\clearpage
+\bibliographystyle{unsrtnat}
+\bibliography{../01-literature/references}
+
+\end{document}

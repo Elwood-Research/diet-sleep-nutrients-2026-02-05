@@ -1,0 +1,20 @@
+# LaTeX artifacts
+*.aux
+*.log
+*.out
+*.bbl
+*.blg
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.nav
+*.snm
+*.toc
+*.vrb
+
+# Ensure rendered PDFs are included
+!manuscript/manuscript.pdf
+!presentation/presentation.pdf
+
+# Participant-level data (must not be published)
+04-analysis/scripts/analytic_data.csv
